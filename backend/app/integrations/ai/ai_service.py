@@ -33,6 +33,11 @@ class AIService:
                         files=files,
                         timeout=self.timeout,
                     )
+                    print("AI ENGINE URL:", response.request.url)
+                    print("AI ENGINE STATUS:", response.status_code)
+                    print("AI ENGINE RESPONSE:", response.text[:1000])
+                    print("RETRY AFTER:", response.headers.get("Retry-After"))
+                    
             except (httpx.RequestError, httpx.TimeoutException) as exc:
                 last_error = exc
                 if attempt < self.max_retries:
