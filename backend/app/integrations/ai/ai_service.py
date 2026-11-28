@@ -37,6 +37,7 @@ class AIService:
                     print("AI ENGINE STATUS:", response.status_code)
                     print("AI ENGINE RESPONSE:", response.text[:1000])
                     print("RETRY AFTER:", response.headers.get("Retry-After"))
+                    print("AI ENGINE RESPONSE HEADERS:", dict(response.headers))
                     
             except (httpx.RequestError, httpx.TimeoutException) as exc:
                 last_error = exc
